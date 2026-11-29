@@ -38,7 +38,7 @@ export const collections: { category: Category; key: string; label: string; cove
      lead:       true on the photo that represents its group (default: the newest one)
      collection: which collection it belongs to (a key from the list above)
      photographer: who took the photo, shown as "Image taken by ..." below the photo
-     location:   where it was taken, shown below the photo. In astrophotos, this shows the 
+     location:   where it was taken, shown below the photo. In astrophotos, this shows the
                  constellation where the object is found.
      date:       month and year, e.g. 'March 2026' ('March 14, 2026' or '2026-03-14' also work).
                  Photos are shown newest first. In a group, the other photos show their own date
@@ -88,7 +88,7 @@ const details: Record<string, Details> = {
   'nature/reddish-egret.jpg': { subject: 'Reddish Egret', scientific: 'Egretta rufescens', photographer: 'Marcus Rust', collection: 'birds', location: 'Florida, USA', date: 'May 2024', full: '' },
   'nature/road-hawk.jpg': { subject: 'Road Hawk', scientific: 'Rupornis magnirostris', photographer: 'Max Rust', collection: 'birds', location: 'Puntarenas Province, Costa Rica', date: 'November 2025', full: '' },
   'nature/scarlet-rumped-tanager.jpg': { subject: 'Scarlet-rumped Tanager', scientific: 'Ramphocelus passerinii', photographer: 'Max Rust', collection: 'birds', location: 'Puntarenas Province, Costa Rica', date: 'November 2025', full: '' },
-  'nature/slaty-tailed-trogan.jpg': { subject: 'Slaty-tailed Trogan', scientific: 'Trogon massena', photographer: 'Dave Rust', collection: 'birds', location: 'Puntarenas Province, Costa Rica', date: 'November 2025', full: '' },
+  'nature/slaty-tailed-trogan.jpg': { subject: 'Slaty-tailed Trogan', scientific: 'Trogon massena', photographer: 'Max Rust', collection: 'birds', location: 'Puntarenas Province, Costa Rica', date: 'November 2025', full: '' },
   'nature/summer-tanager.jpg': { subject: 'Summer Tanager', scientific: 'Piranga rubra', photographer: 'Marcus Rust', collection: 'birds', location: 'Puntarenas Province, Costa Rica', date: 'November 2025', full: '' },
   'nature/thick-billed-euphonia.jpg': { subject: 'Thick-billed Euphonia', scientific: 'Euphonia laniirostris', photographer: 'Max Rust', collection: 'birds', location: 'Puntarenas Province, Costa Rica', date: 'November 2025', full: '' },
   'nature/turkey-vulture.jpg': { subject: 'Turkey Vulture', scientific: 'Cathartes aura', photographer: 'Marcus Rust', collection: 'birds', location: 'Florida, USA', date: 'August 2023', full: '' },
@@ -154,7 +154,7 @@ const details: Record<string, Details> = {
   'nature/mantis5.jpg': {subject: 'European Mantis', scientific:'Mantis religiosa', photographer: 'Marcus Rust', collection: 'arthropods', location: 'Pennsylvania, USA', date: 'September 2024', full: '' },
   'nature/mantis6.jpg': {subject: 'European Mantis', scientific:'Mantis religiosa', photographer: 'Marcus Rust', collection: 'arthropods', location: 'Pennsylvania, USA', date: 'September 2024', full: '' },
   'nature/mantis7.jpg': {subject: 'European Mantis', scientific:'Mantis religiosa', photographer: 'Marcus Rust', collection: 'arthropods', location: 'Pennsylvania, USA', date: 'September 2024', full: '' },
-  
+
   // ---------- nature / rocks-and-minerals
   'nature/yellow-crystal-macro.jpg': { subject: 'Orange Crystals', scientific: 'Unknown', photographer: 'Marcus Rust', collection: 'rocks-and-minerals', location: 'Terra', date: 'August 2026', full: '' },
 
