@@ -31,6 +31,12 @@ const ow = Math.min(1200, lead.width);
 const og = await getImage({ src: lead, width: ow, height: Math.min(Math.round((ow * 630) / 1200), lead.height), format: 'jpeg' });
 const ogUrl = new URL(og.src, Astro.site ?? 'https://marcusrust.com').href;
 const sub = item.scientific ?? item.catalog;
+/* Bottom lines: who took the photo(s), the date(s) and the place(s), listed in the order the photos
+   are shown, with repeats removed (e.g. "August 2023, May 2024"). */
+const uniq = (list) => [...new Set(list.filter(Boolean))].join(', ');
+const by = uniq(item.photos.map((x) => x.photographer));
+const when = uniq(item.photos.map((x) => x.date));
+const where = uniq(item.photos.map((x) => x.location));
 const description = `${item.name}${sub ? ` (${sub})` : ''}${item.location ? `, ${item.location}` : ''}. Photograph by Marcus Rust.`;
 ---
 <Base section="gallery" title={`${item.name} – Marcus Rust`} description={description} image={ogUrl} about={false} pageClass="photopage">
@@ -38,35 +44,38 @@ const description = `${item.name}${sub ? ` (${sub})` : ''}${item.location ? `, $
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
   </a>
 
-  <div class={single ? 'view single' : 'view'}>
-    <div class="shots">
-      {item.photos.map((p, i) => {
-        /* Top photo: the title row shows name, date and location. Other photos in a group show a date or
-           location above them only when it differs from the top photo's. */
-        const date = i === 0 ? item.date : (p.date && p.date !== item.date ? p.date : '');
-        const place = i === 0 ? item.location : (p.location && p.location !== item.location ? p.location : '');
-        return (
-          <figure class="shot">
-            <div class="frame" style={`--ratio:${p.img.width / p.img.height}`}>
-              {(i === 0 || date || place) && (
-                <div class={i === 0 ? 'bar' : 'bar extra'}>
-                  {i === 0 && <h1 class="bl">{item.name}</h1>}
-                  {i === 0 && sub && <p class={item.scientific ? 'bs it' : 'bs'}>{sub}</p>}
-                  {date && <p class="bc">{date}</p>}
-                  {place && <p class="br">{place}</p>}
-                </div>
-              )}
-              <div class="big">
-                <Image src={p.img} alt={single ? item.name : `${item.name} (${i + 1} of ${item.photos.length})`} width={Math.min(2400, p.img.width)} loading={i === 0 ? 'eager' : 'lazy'} />
-              </div>
-              {p.full && (
-                <p class="actions"><a class="fullbtn" href={p.full} target="_blank" rel="noopener">Full resolution</a></p>
-              )}
-            </div>
-          </figure>
-        );
-      })}
+  <div class="view">
+    <!-- Title: name and scientific/catalog name, centered above the photo(s). -->
+    <div class="bar">
+      <h1 class="bl">{item.name}</h1>
+      {sub && <p class={item.scientific ? 'bs it' : 'bs'}>{sub}</p>}
     </div>
+
+    <div class="shots">
+      {item.photos.map((p, i) => (
+        <figure class="shot">
+          <div class="frame" style={`--ratio:${p.img.width / p.img.height}`}>
+            <div class="big">
+              <Image src={p.img} alt={single ? item.name : `${item.name} (${i + 1} of ${item.photos.length})`} width={Math.min(2400, p.img.width)} loading={i === 0 ? 'eager' : 'lazy'} />
+            </div>
+            {!single && p.full && (
+              <p class="actions"><a class="fullbtn" href={p.full} target="_blank" rel="noopener">Full resolution</a></p>
+            )}
+          </div>
+        </figure>
+      ))}
+    </div>
+
+    <!-- Credits, centered below the photo(s). On phones the title and these lines move together to the bottom. -->
+    <div class="cap3">
+      {by && <p class="cby">Image taken by {by}</p>}
+      {when && <p class="cd">{when}</p>}
+      {where && <p class="cl">{where}</p>}
+    </div>
+
+    {single && item.photos[0].full && (
+      <p class="actions single-actions"><a class="fullbtn" href={item.photos[0].full} target="_blank" rel="noopener">Full resolution</a></p>
+    )}
   </div>
 
   <!-- Previous/next stay inside the collection. Coming from All Photos, the script below swaps in the All Photos order. -->
