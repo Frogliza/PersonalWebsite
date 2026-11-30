@@ -32,8 +32,11 @@ const og = await getImage({ src: lead, width: ow, height: Math.min(Math.round((o
 const ogUrl = new URL(og.src, Astro.site ?? 'https://marcusrust.com').href;
 const sub = item.scientific ?? item.catalog;
 /* Bottom lines: who took the photo(s), the date(s) and the place(s), listed in the order the photos
-   are shown, with repeats removed (e.g. "August 2023, May 2024"). */
-const uniq = (list) => [...new Set(list.filter(Boolean))].join(', ');
+   are shown, with repeats removed: "A", "A and B", or "A, B, and C". */
+const uniq = (list) => {
+  const v = [...new Set(list.filter(Boolean))];
+  return v.length < 3 ? v.join(' and ') : v.slice(0, -1).join(', ') + ', and ' + v[v.length - 1];
+};
 const by = uniq(item.photos.map((x) => x.photographer));
 const when = uniq(item.photos.map((x) => x.date));
 const where = uniq(item.photos.map((x) => x.location));
